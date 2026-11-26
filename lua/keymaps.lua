@@ -76,16 +76,16 @@ vim.keymap.set("n", "k", function()
 end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
 
 -- Show the file path
-keymap("n", "<leader>pa", function()
+keymap("n", "<leader>cp", function()
 	local path = vim.fn.expand("%:p")
 	vim.fn.setreg("+", path)
 	print("file:", path)
-end, { desc = "Copy full file path" })
+end, { desc = "[C]opy file [P]ath" })
 
 -- Toggle diagnostics
 keymap("n", "<leader>td", function()
 	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
-end, { desc = "Toggle diagnostics" })
+end, { desc = "[T]oggle [D]iagnostics" })
 
 -- Toggle colorcolumn at 80 characters --
 keymap("n", "<leader>cc", function()
@@ -94,7 +94,7 @@ keymap("n", "<leader>cc", function()
 	else
 		vim.opt.colorcolumn = "80"
 	end
-end, { desc = "Toggle colorcolumn" })
+end, { desc = "[C]olor[C]olumn" })
 
 -- Open a terminal in a horizontal split
 keymap("n", "<leader>st", function()
@@ -111,7 +111,7 @@ end, { desc = "[S]mall [T]erminal" })
 keymap("v", "<Leader>p", '"_dP') -- Paste without overwriting the default register
 keymap("v", "<leader>y", '"+y', { desc = "[Y]ank to system clipboard" })
 keymap("v", "<leader>d", '"_d', { desc = "[D]elete to void register" })
-keymap({ "v", "n" }, "<leader>x", '"_d', { desc = "[X] Delete without yanking" })
+keymap({ "v", "n" }, "<leader>x", '"_d', { desc = "[X] without yanking" })
 keymap("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move highlighted text down" })
 keymap("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move highlighted text down" })
 
@@ -126,10 +126,10 @@ keymap("t", "<C-k>", "<C-\\><C-n><C-w>k", { desc = "Navigate right out of termin
 
 keymap("i", "<C-BS>", "<C-W>", { noremap = true }) -- Makes CTRL + Backspcae delete a word back
 
-keymap("n", "<leader>sv", ":vsplit<CR>", { desc = "Split window vertically" })
-keymap("n", "<leader>sh", ":split<CR>", { desc = "Split window horizontally" })
-keymap("n", "<leader>pv", ":TypstPreview<Cr>", { desc = "Open a Typst preveiw" })
+keymap("n", "<leader>pv", ":TypstPreview<Cr>", { desc = "[P]re[V]eiw for Typst" })
 keymap("n", "<leader>fl", function()
 	vim.cmd("normal! 0f[;l")
 	vim.lsp.buf.definition()
-end, { desc = "Follow an obsidian link" })
+end, { desc = "[F]ollow an obsidian [L]ink" })
+
+keymap({ "n", "t" }, "<leader>ft", ":Floaterminal<CR>", { desc = "[F]loating [T]erminal" })

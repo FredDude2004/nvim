@@ -1,5 +1,6 @@
 vim.opt.winborder = "bold" -- Set the borders for windows
 vim.opt.termguicolors = true
+-- vim.opt.termguicolors = false
 
 vim.cmd.filetype("plugin indent on") -- Enable filetype detection, plugins, and indentation
 
