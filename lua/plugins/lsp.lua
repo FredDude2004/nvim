@@ -125,6 +125,7 @@ vim.lsp.enable({
 	"clangd",
 	"dockerls",
 	"efm",
+	"tinymist",
 })
 
 vim.lsp.config("clangd", {})
