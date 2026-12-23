@@ -1,4 +1,5 @@
-vim.opt.winborder = "bold" -- Set the borders for windows
+-- vim.opt.winborder = "bold" -- Set the borders for windows
+vim.opt.winborder = "rounded"
 vim.opt.termguicolors = true
 -- vim.opt.termguicolors = false
 
@@ -90,6 +91,14 @@ vim.opt.maxmempattern = 20000 -- increase max memory
 
 -- Add borders between splits
 vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#E0B094", bg = "NONE" })
+-- vim.api.nvim_set_hl(0, "FloatBorder", {
+-- 	fg = "#E0B094",
+-- 	bg = "NONE",
+-- })
+-- vim.api.nvim_set_hl(0, "FloatBorder", {
+-- 	fg = "#E0B094",
+-- 	bg = "#1E2528", -- Replace with your Normal background color
+-- })
 vim.opt.laststatus = 3
 
 vim.cmd("hi DapBreakpointColor guifg=#e47e80")
