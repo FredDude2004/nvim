@@ -1,5 +1,5 @@
 -- vim.opt.winborder = "bold" -- Set the borders for windows
-vim.opt.winborder = "rounded"
+vim.opt.winborder = "none"
 vim.opt.termguicolors = true
 -- vim.opt.termguicolors = false
 

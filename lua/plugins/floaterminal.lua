@@ -11,8 +11,9 @@ local function create_floating_window(opts)
 	local width = opts.width or math.floor(vim.o.columns * 0.8)
 	local height = opts.height or math.floor(vim.o.lines * 0.8)
 
-	local col = math.floor((vim.o.columns - width) / 2)
-	local row = math.floor((vim.o.lines - height) / 2)
+	-- Account for the border taking up additional screen cells
+	local col = math.floor((vim.o.columns - width - 2) / 2)
+	local row = math.floor((vim.o.lines - height - 2) / 2)
 
 	local buf
 	if opts.buf and vim.api.nvim_buf_is_valid(opts.buf) then
@@ -27,17 +28,9 @@ local function create_floating_window(opts)
 		height = height,
 		col = col,
 		row = row,
-		-- style = "minimal",
-		-- border = {
-		-- 	"╭",
-		-- 	"─",
-		-- 	"╮",
-		-- 	"│",
-		-- 	"╯",
-		-- 	"─",
-		-- 	"╰",
-		-- 	"│",
-		-- },
+		border = "rounded",
+		style = "minimal",
+		-- winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder",
 	}
 
 	local win = vim.api.nvim_open_win(buf, true, win_config)
@@ -55,6 +48,16 @@ local toggle_terminal = function()
 		vim.api.nvim_win_hide(state.floating.win)
 	end
 end
+
+vim.api.nvim_set_hl(0, "NormalFloat", {
+	fg = "#d3c6aa",
+	bg = "#374145",
+})
+
+vim.api.nvim_set_hl(0, "FloatBorder", {
+	fg = "#859289",
+	bg = "#374145",
+})
 
 -- Example usage:
 -- Create a floating window with default dimensions
