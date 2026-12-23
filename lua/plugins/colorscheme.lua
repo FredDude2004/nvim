@@ -1,26 +1,26 @@
--- local function set_transparent() -- set UI component to transparent
--- 	local groups = {
--- 		"Normal",
--- 		"NormalNC",
--- 		"EndOfBuffer",
--- 		"NormalFloat",
--- 		"FloatBorder",
--- 		"SignColumn",
--- 		"StatusLine",
--- 		"StatusLineNC",
--- 		"TabLine",
--- 		"TabLineFill",
--- 		"TabLineSel",
--- 		"ColorColumn",
--- 	}
--- 	for _, g in ipairs(groups) do
--- 		vim.api.nvim_set_hl(0, g, { bg = "none" })
--- 	end
--- 	vim.api.nvim_set_hl(0, "TabLineFill", { bg = "none", fg = "#767676" })
--- 	vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE" })
--- 	vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "NONE" })
--- 	vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#767676", bg = "NONE" })
--- end
+local function set_transparent() -- set UI component to transparent
+	local groups = {
+		"Normal",
+		"NormalNC",
+		"EndOfBuffer",
+		"NormalFloat",
+		"FloatBorder",
+		"SignColumn",
+		"StatusLine",
+		"StatusLineNC",
+		"TabLine",
+		"TabLineFill",
+		"TabLineSel",
+		"ColorColumn",
+	}
+	for _, g in ipairs(groups) do
+		vim.api.nvim_set_hl(0, g, { bg = "none" })
+	end
+	vim.api.nvim_set_hl(0, "TabLineFill", { bg = "none", fg = "#767676" })
+	vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE" })
+	vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "NONE" })
+	vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#767676", bg = "NONE" })
+end
 
 -- ================================================================================
 -- KANAGAWA
@@ -172,5 +172,9 @@ vim.cmd.colorscheme("myforest")
 -- vim.cmd.colorscheme("gruber-darker")
 
 -- ================================================================================
+-- ALL HALLOWS EVE
+-- ================================================================================
+
+-- vim.cmd.colorscheme("all-hallows-eve")
 
 -- set_transparent()

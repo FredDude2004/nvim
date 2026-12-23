@@ -25,6 +25,7 @@ vim.pack.add({
 	"https://github.com/rcarriga/nvim-dap-ui",
 	"https://github.com/theHamsta/nvim-dap-virtual-text",
 	"https://github.com/nvim-neotest/nvim-nio",
+	"https://github.com/guilhermetk/all-hallows-eve.nvim",
 	{
 		src = "https://github.com/nvim-telescope/telescope.nvim",
 		version = "v0.1.9",
